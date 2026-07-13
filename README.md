@@ -1,5 +1,7 @@
 # Övning 6 – Kundvagnen (Shopping Cart)
 
+![Shopping cart rendered in the browser](Screenshot.png)
+
 A JavaScript exercise on array methods, DOM manipulation, and events. It works
 from a fixed list of products and builds up logic to filter, calculate, and
 render the data in the browser.
