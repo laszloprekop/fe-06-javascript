@@ -146,8 +146,20 @@
   const lista = document.querySelector('#produkt-lista');
 
   document.querySelector('#btn-visa').addEventListener('click', () => {
-    lista.innerHTML = `<table style="width: 100%">` + produkter.map(p => `<tr><td>${p.namn}</td><td style="text-align: right">${p.pris} kr</td></tr>`).join('')
-      + `<tr><td style="border-top: 3px #cdcfd0 solid">Total</td><td style="border-top: 3px #cdcfd0 solid; text-align: right">${totalSumma} kr</td></tr>`
+    if (lista.children.length > 0) return;
+
+    lista.innerHTML =
+      `<table style="width: 100%">`
+      + produkter.map(p =>
+        `<tr>
+            <td>${p.namn}</td>
+            <td style="text-align: right">${p.pris} kr</td>
+            </tr>`)
+        .join('')
+      + `<tr>
+            <td style="border-top: 3px #cdcfd0 solid">Total</td>
+            <td style="border-top: 3px #cdcfd0 solid; text-align: right">${totalSumma} kr</td>
+            </tr>`
       + `</table>`;
   })
 
