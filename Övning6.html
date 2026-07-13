@@ -143,25 +143,27 @@
   // Lägg till en addEventListener('click', () => { ... }) på knappen.
   // Loopa arrayen och använd document.createElement('li') för att bygga listan.
 
-  const lista = document.querySelector('#produkt-lista');
+  /*
+    const lista = document.querySelector('#produkt-lista');
 
-  document.querySelector('#btn-visa').addEventListener('click', () => {
-    if (lista.children.length > 0) return;
+    document.querySelector('#btn-visa').addEventListener('click', () => {
+      if (lista.children.length > 0) return;
 
-    lista.innerHTML =
-      `<table style="width: 100%">`
-      + produkter.map(p =>
-        `<tr>
-            <td>${p.namn}</td>
-            <td style="text-align: right">${p.pris} kr</td>
-            </tr>`)
-        .join('')
-      + `<tr>
-            <td style="border-top: 3px #cdcfd0 solid">Total</td>
-            <td style="border-top: 3px #cdcfd0 solid; text-align: right">${totalSumma} kr</td>
-            </tr>`
-      + `</table>`;
-  })
+      lista.innerHTML =
+        `<table style="width: 100%">`
+        + produkter.map(p =>
+          `<tr>
+              <td>${p.namn}</td>
+              <td style="text-align: right">${p.pris} kr</td>
+              </tr>`)
+          .join('')
+        + `<tr>
+              <td style="border-top: 3px #cdcfd0 solid">Total</td>
+              <td style="border-top: 3px #cdcfd0 solid; text-align: right">${totalSumma} kr</td>
+              </tr>`
+        + `</table>`;
+    })
+  */
 
   // ==========================================================================
   // KOD FÖR NIVÅ 3 (Ta bort element med e.target)
@@ -170,6 +172,56 @@
   // const taBortKnapp = document.createElement('button');
   // Ge den klassen taBortKnapp.classList.add('btn-ta-bort') för stilens skull.
   // Lägg till addEventListener('click', (e) => { ... }) på den och använd e.target.
+
+  const ul = document.querySelector('#produkt-lista');
+  const table = document.createElement('table');
+  table.style.width = '100%';
+  const tbody = document.createElement('tbody');
+  const tfoot = document.createElement('tfoot');
+  tfoot.style.fontWeight = 'bold';
+  table.append(tbody, tfoot);
+  ul.replaceWith(table);
+
+  let kundvagn = [];
+
+  document.querySelector('#btn-visa').addEventListener('click', () => {
+    kundvagn = [...produkter];
+    render();
+  })
+
+  function render() {
+    const rows = kundvagn.map(p => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="width: 100%">${p.namn}</td>
+        <td style="text-align: right; white-space: nowrap">${p.pris} kr</td>
+      `;
+
+      const td = document.createElement('td');
+      td.style.width = '1%';
+      td.style.whiteSpace = 'nowrap';
+      const taBortKnapp = document.createElement('button');
+      taBortKnapp.textContent = 'Ta bort';
+      taBortKnapp.classList.add('btn-ta-bort');
+      taBortKnapp.style.width = '5rem';
+      taBortKnapp.addEventListener('click', () => {
+        kundvagn = kundvagn.filter(product => product.id !== p.id);
+        render();
+      });
+      td.appendChild(taBortKnapp);
+      tr.appendChild(td);
+      return tr;
+    })
+    tbody.replaceChildren(...rows);
+    const total = kundvagn.reduce((sum, p) => sum + p.pris, 0);
+    tfoot.innerHTML =
+      `<tr>
+    <td style="border-top: 3px #cdcfd0 solid">Total</td>
+    <td style="border-top: 3px #cdcfd0 solid; text-align: right; white-space: nowrap">${total} kr</td>
+    <td style="border-top: 3px #cdcfd0 solid"></td>
+  </tr>
+    `;
+  }
 
 
 </script>
